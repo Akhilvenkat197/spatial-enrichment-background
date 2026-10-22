@@ -25,6 +25,7 @@
 
 # Manuscript builds
 *.docx
+*.pptx
 /node_modules/
 package-lock.json
 package.json

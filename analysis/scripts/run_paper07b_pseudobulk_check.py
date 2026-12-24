@@ -1,4 +1,11 @@
 """
+SUPERSEDED (December 2026). The FADPU/FADTV labels in the GEO file names are
+not genotypes: GEO GSE275026 lists mice 635 and 663 as control, 348, 538 and 662
+as 5xFAD, 521 and 668 as 5xFAD;PU.1-low and 411 as 5xFAD;PU.1-high. The
+comparison below therefore mixes genotypes. It is kept for the record and is not
+used in the manuscript; the 5xFAD vs control test that replaces it is
+analysis/scripts/revision/rev2_07b_corrected_contrast.py.
+
 Section 3.8c follow-up: pseudobulk (per-sample) vs per-cell Wilcoxon DE
 concordance for dataset 07b (MERFISH PU.1 / Lymphoid Microglia, FADPU vs
 FADTV), 8 samples (5 FADPU, 3 FADTV). Single panel-wide list, no cell-type

@@ -1,4 +1,11 @@
 """
+SUPERSEDED (December 2026). The FADPU/FADTV labels in the GEO file names are
+not genotypes: GEO GSE275026 lists mice 635 and 663 as control, 348, 538 and 662
+as 5xFAD, 521 and 668 as 5xFAD;PU.1-low and 411 as 5xFAD;PU.1-high. The
+comparison below therefore mixes genotypes. It is kept for the record and is not
+used in the manuscript; the 5xFAD vs control test that replaces it is
+analysis/scripts/revision/rev2_07b_corrected_contrast.py.
+
 Paper 7b - MERFISH PU.1 / Lymphoid Microglia - SELF-COMPUTED primary tier.
 
 Per the two-tier design (00_PROJECT_NOTES_AND_METHODOLOGY.txt section 2), a

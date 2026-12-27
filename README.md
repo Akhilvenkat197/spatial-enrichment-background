@@ -11,12 +11,16 @@ every gene in the supplied annotation when `universe` is omitted. For whole-tran
 that default is approximately right. For a targeted spatial panel measuring a few hundred genes it
 is wrong by an order of magnitude.
 
-Reanalysing seven published Alzheimer's spatial transcriptomics datasets under one standardised
-pipeline, the default background produced significant pathways on all 49 mouse gene lists (mean
-54.67 per list) where the correct panel-specific background produced them on one (mean 0.041).
-A negative control shows the excess to be false positives on 91.8% of lists against 2.0%; a
-positive control shows the panel background nonetheless recovers planted enrichment in 100% of
-draws at the highest spike level.
+Reanalysing published Alzheimer's disease spatial transcriptomics studies under one pipeline,
+the default background returned significant Reactome pathways on all 49 mouse gene lists (mean
+54.8 per list). Lists of random panel genes of the same size returned almost as many (mean 49.5),
+and 44 of the 49 real lists did not exceed the 95th percentile of their random counterparts. With
+the measured panel as background, 0.3% of random lists returned a pathway. clusterProfiler itself
+reported pathways on all 49 lists by default and on three with the panel as `universe`. The panel
+background still found a completely planted pathway in every simulated list covering 20-50% of
+the panel. With the animal as the unit of replication, 21 lists kept at least three genes; the
+default background reported Reactome pathways on five of them, none above the 95th percentile of
+same-size random lists.
 
 ## Layout
 
@@ -43,6 +47,22 @@ python3 analysis/scripts/positive_control.py --only 01_Trem2R47H_MERFISH
 
 `run_experiments.py --help` lists the individual experiments: `baseline`, `simulation`,
 `subsampling`, `negative-control`, `detected-background`, `regression`, `sensitivity`.
+
+## December 2026 revision
+
+`analysis/scripts/revision/` holds the analyses added in revision; its README gives the order and
+the inputs of each script. They build per-animal pseudobulk counts, redo the dataset 07b comparison
+with the genotypes in GEO, test differential expression per animal with edgeR, run the random-list
+and planted-pathway checks behind every enrichment number in the manuscript, draw Fig. 1, and run
+the same lists through clusterProfiler itself. Besides the Python requirements they need R with
+edgeR and clusterProfiler. Their outputs go to `analysis/results/revision_2026-12/`.
+
+**Dataset 07b.** The FADPU and FADTV labels in the GEO file names are not genotypes. GEO
+(GSE275026) lists mice 635 and 663 as control, 348, 538 and 662 as 5xFAD, 521 and 668 as
+5xFAD;PU.1-low and 411 as 5xFAD;PU.1-high. The FADPU vs FADTV comparison in
+`run_paper07b_selfcomputed.py` and `run_paper07b_pseudobulk_check.py` therefore mixes genotypes.
+It is kept for the record but is not used in the manuscript, which uses 5xFAD vs control from
+`revision/rev2_07b_corrected_contrast.py`.
 
 ## Reproducing from scratch
 
